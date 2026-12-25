@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard — Aesthetics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/site.css}">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { ink: '#24211d', sand: '#f7f4ef', clay: '#a86b4b', line: '#e8e1d7' },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen bg-sand text-ink antialiased">
+  <header class="sticky top-0 z-20 border-b border-line bg-white/90 backdrop-blur-md">
+    <div class="mx-auto flex h-32 w-[min(1180px,90vw)] items-center justify-between">
+      <a class="flex items-center gap-2" href="/" aria-label="Aesthetics">
+        <img class="h-28 w-auto max-w-[480px] object-contain" src="https://res.cloudinary.com/ggqj5jdm/image/upload/v1797881004/Logo_m%E1%BB%B9_ph%E1%BA%A9m_sang_tr%E1%BB%8Dng_LUMOS_M.A.png" alt="Lumos M.A">
+        <span class="ml-2 rounded-full bg-sand px-2.5 py-1 text-[9px] font-bold tracking-[0.14em] text-clay">CMS</span>
+      </a>
+      <nav class="flex items-center gap-5 text-sm text-stone-500">
+        <a class="hidden transition hover:text-clay sm:block" href="/">Xem website ↗</a>
+        <button id="change-password" class="rounded-full border border-line bg-white px-4 py-2 text-xs font-medium text-ink transition hover:border-ink">
+          Đổi mật khẩu
+        </button>
+        <button id="logout" class="rounded-full border border-line bg-white px-4 py-2 text-xs font-medium text-ink transition hover:border-ink">
+          Đăng xuất
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto w-[min(1040px,90vw)] py-12 sm:py-16">
+    <div class="mb-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+      <div>
+        <p class="mb-2.5 text-[11px] font-bold tracking-[0.24em] text-clay">ADMIN DASHBOARD</p>
+        <h1 class="font-display text-5xl font-semibold">Sản phẩm</h1>
+        <p class="mt-2.5 text-sm text-stone-500">Quản lý bộ sưu tập đang hiển thị trên website.</p>
+      </div>
+      <button id="new-product" class="rounded-full bg-ink px-6 py-3 text-sm font-medium text-white shadow-sm transition hover:bg-clay">
+        + Thêm sản phẩm
+      </button>
+    </div>
+
+    <p id="admin-error" class="error mb-4"></p>
+    <form id="admin-search-form" class="mb-6 flex max-w-xl gap-3" role="search">
+      <label class="sr-only" for="admin-search">Tìm kiếm sản phẩm</label>
+      <input id="admin-search" name="q" type="search" placeholder="Tìm kiếm sản phẩm..." autocomplete="off"
+             class="min-w-0 flex-1 rounded-full border border-line bg-white px-5 py-3 text-sm outline-none transition focus:border-clay focus:ring-2 focus:ring-clay/15">
+      <button class="rounded-full border border-ink bg-ink px-5 py-3 text-sm font-medium text-white transition hover:bg-clay" type="submit">Tìm kiếm</button>
+    </form>
+    <div id="admin-products" class="grid gap-4"></div>
+  </main>
+
+  <dialog id="product-dialog" class="w-[min(560px,92vw)] rounded-3xl border border-line bg-white p-0 shadow-2xl backdrop:bg-ink/40 backdrop:backdrop-blur-xs">
+    <form method="dialog" id="product-form" class="p-7 sm:p-9">
+      <div class="mb-7 flex items-center justify-between">
+        <div>
+          <p class="mb-1.5 text-[10px] font-bold tracking-[0.2em] text-clay">PRODUCT EDITOR</p>
+          <h2 id="dialog-title" class="font-display text-3xl font-semibold">Thêm sản phẩm</h2>
+        </div>
+        <button value="cancel" class="grid h-9 w-9 place-items-center rounded-full text-2xl leading-none text-stone-400 transition hover:bg-sand hover:text-ink">×</button>
+      </div>
+
+      <input type="hidden" name="id">
+
+      <label class="block text-xs font-medium text-stone-600">
+        Tên sản phẩm
+        <input class="mt-2 w-full rounded-xl border border-line bg-sand/30 px-4 py-3 text-sm outline-none transition focus:border-clay focus:bg-white focus:ring-2 focus:ring-clay/15" name="name" required>
+      </label>
+
+      <label class="mt-4 block text-xs font-medium text-stone-600">
+        Giá (VNĐ)
+        <input class="mt-2 w-full rounded-xl border border-line bg-sand/30 px-4 py-3 text-sm outline-none transition focus:border-clay focus:bg-white focus:ring-2 focus:ring-clay/15" name="price" type="number" min="0" step="0.01" required>
+      </label>
+
+      <label class="mt-4 block text-xs font-medium text-stone-600">
+        Mô tả
+        <textarea class="mt-2 w-full rounded-xl border border-line bg-sand/30 px-4 py-3 text-sm outline-none transition focus:border-clay focus:bg-white focus:ring-2 focus:ring-clay/15" name="description" rows="4"></textarea>
+      </label>
+
+      <label class="mt-4 block text-xs font-medium text-stone-600">
+        Thêm hình ảnh
+        <input class="mt-2 w-full cursor-pointer rounded-xl border border-dashed border-line bg-sand/30 px-4 py-3 text-sm text-stone-500 file:mr-3 file:rounded-full file:border-0 file:bg-ink file:px-3.5 file:py-1.5 file:text-xs file:font-medium file:text-white hover:file:bg-clay" name="files" type="file" accept="image/*" multiple>
+      </label>
+
+      <div id="current-images" class="image-list mt-3"></div>
+
+      <div class="mt-8 flex justify-end gap-3">
+        <button value="cancel" class="rounded-full border border-line bg-white px-5 py-2.5 text-sm font-medium text-ink transition hover:border-ink">Hủy</button>
+        <button id="save-product" value="default" class="rounded-full bg-ink px-6 py-2.5 text-sm font-medium text-white transition hover:bg-clay">Lưu sản phẩm</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="password-dialog" class="w-[min(460px,92vw)] rounded-3xl border border-line bg-white p-0 shadow-2xl backdrop:bg-ink/40">
+    <form method="dialog" id="password-form" class="p-7 sm:p-9">
+      <div class="mb-7 flex items-center justify-between">
+        <div>
+          <p class="mb-1.5 text-[10px] font-bold tracking-[0.2em] text-clay">ACCOUNT SECURITY</p>
+          <h2 class="font-display text-3xl font-semibold">Đổi mật khẩu</h2>
+        </div>
+        <button value="cancel" class="grid h-9 w-9 place-items-center rounded-full text-2xl leading-none text-stone-400 transition hover:bg-sand hover:text-ink">×</button>
+      </div>
+      <label class="block text-xs font-medium text-stone-600">Mật khẩu hiện tại<input name="currentPassword" type="password" autocomplete="current-password" required class="mt-2 w-full rounded-xl border border-line bg-sand/30 px-4 py-3 text-sm outline-none focus:border-clay"></label>
+      <label class="mt-4 block text-xs font-medium text-stone-600">Mật khẩu mới<input name="newPassword" type="password" minlength="6" autocomplete="new-password" required class="mt-2 w-full rounded-xl border border-line bg-sand/30 px-4 py-3 text-sm outline-none focus:border-clay"></label>
+      <label class="mt-4 block text-xs font-medium text-stone-600">Xác nhận mật khẩu mới<input name="confirmPassword" type="password" minlength="6" autocomplete="new-password" required class="mt-2 w-full rounded-xl border border-line bg-sand/30 px-4 py-3 text-sm outline-none focus:border-clay"></label>
+      <p id="password-error" class="mt-4 min-h-5 text-sm text-red-600"></p>
+      <div class="mt-5 flex justify-end gap-3"><button value="cancel" class="rounded-full border border-line bg-white px-5 py-2.5 text-sm font-medium">Hủy</button><button value="default" class="rounded-full bg-ink px-6 py-2.5 text-sm font-medium text-white hover:bg-clay">Cập nhật</button></div>
+    </form>
+  </dialog>
+
+  <script th:src="@{/js/admin.js}"></script>
+  <script th:src="@{/js/change-password.js}"></script>
+</body>
+</html>

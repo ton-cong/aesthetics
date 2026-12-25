@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Login — Aesthetics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/site.css}">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { ink: '#24211d', sand: '#f7f4ef', clay: '#a86b4b', line: '#e8e1d7' },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="grid min-h-screen place-items-center bg-[#eee8df] p-6 text-ink antialiased">
+  <main class="grid w-full max-w-4xl overflow-hidden rounded-[2rem] border border-line/80 bg-white shadow-2xl shadow-stone-900/10 md:grid-cols-2">
+    <div class="hidden min-h-[560px] bg-gradient-to-br from-[#a9765b] via-[#cda68b] to-[#f0e4d6] p-10 md:flex md:flex-col md:justify-between">
+      <img class="h-32 w-auto max-w-[480px] rounded-lg bg-white object-contain p-2" src="https://res.cloudinary.com/ggqj5jdm/image/upload/v1797881004/Logo_m%E1%BB%B9_ph%E1%BA%A9m_sang_tr%E1%BB%8Dng_LUMOS_M.A.png" alt="Lumos M.A">
+      <div>
+        <p class="mb-3 text-[10px] font-bold tracking-[0.22em] text-white/75">SINGLE ADMIN CMS</p>
+        <h1 class="font-display text-5xl font-medium leading-tight text-white">
+          Shape<br><em class="italic">the ritual.</em>
+        </h1>
+      </div>
+    </div>
+
+    <div class="flex flex-col justify-center p-8 sm:p-14">
+      <p class="mb-3 text-[11px] font-bold tracking-[0.24em] text-clay">WELCOME BACK</p>
+      <h1 class="font-display text-4xl font-semibold">Đăng nhập quản trị</h1>
+      <p class="mt-2.5 text-sm leading-6 text-stone-500">Quản lý bộ sưu tập sản phẩm của bạn.</p>
+
+      <form id="login-form" class="mt-9">
+        <label class="block text-xs font-medium text-stone-600">
+          Username
+          <input class="mt-2 w-full rounded-xl border border-line bg-sand/40 px-4 py-3 text-sm outline-none transition focus:border-clay focus:bg-white focus:ring-2 focus:ring-clay/15" name="username" autocomplete="username" required>
+        </label>
+
+        <label class="mt-5 block text-xs font-medium text-stone-600">
+          Password
+          <input class="mt-2 w-full rounded-xl border border-line bg-sand/40 px-4 py-3 text-sm outline-none transition focus:border-clay focus:bg-white focus:ring-2 focus:ring-clay/15" name="password" type="password" autocomplete="current-password" required>
+        </label>
+
+        <button class="mt-7 w-full rounded-xl bg-ink px-5 py-3.5 text-sm font-medium text-white shadow-sm transition hover:bg-clay" type="submit">
+          Đăng nhập vào CMS <span class="ml-2">→</span>
+        </button>
+        <p id="login-error" class="mt-4 min-h-5 text-sm text-red-600"></p>
+      </form>
+
+      <a class="mt-6 inline-block text-xs text-stone-400 transition hover:text-clay" href="/">← Quay lại website</a>
+    </div>
+  </main>
+
+  <script th:src="@{/js/admin.js}"></script>
+</body>
+</html>
