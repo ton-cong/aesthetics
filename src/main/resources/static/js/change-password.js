@@ -6,6 +6,17 @@ const csrfToken = () => {
     const match = document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]*)/);
     return match ? decodeURIComponent(match[1]) : '';
 };
+let issuedCsrfToken = '';
+async function ensureCsrfToken() {
+    let token = csrfToken() || issuedCsrfToken;
+    if (!token) {
+        const response = await fetch('/api/auth/csrf', {credentials: 'same-origin'});
+        if (!response.ok) throw new Error('Không thể khởi tạo bảo mật. Vui lòng tải lại trang.');
+        issuedCsrfToken = (await response.json()).token || '';
+        token = csrfToken() || issuedCsrfToken;
+    }
+    return token;
+}
 
 if (passwordDialog && passwordForm) {
     document.querySelector('#change-password')?.addEventListener('click', () => {
@@ -27,13 +38,14 @@ if (passwordDialog && passwordForm) {
             return;
         }
         try {
+            const csrf = await ensureCsrfToken();
             const response = await fetch('/api/auth/change-password', {
                 method: 'POST',
                 credentials: 'same-origin',
                 headers: {
                     'Authorization': `Bearer ${passwordToken()}`,
                     'Content-Type': 'application/json',
-                    'X-XSRF-TOKEN': csrfToken()
+                    'X-XSRF-TOKEN': csrf
                 },
                 body: JSON.stringify(data)
             });

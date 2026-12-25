@@ -3,12 +3,23 @@ const adminHeaders = () => authToken() ? {'Authorization': `Bearer ${authToken()
 const adminJson = () => ({...adminHeaders(), 'Content-Type': 'application/json'});
 const adminEsc = value => String(value ?? '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
 const csrfToken = () => { const match = document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]*)/); return match ? decodeURIComponent(match[1]) : ''; };
+let issuedCsrfToken = '';
+async function ensureCsrfToken() {
+    let token = csrfToken() || issuedCsrfToken;
+    if (!token) {
+        const response = await fetch('/api/auth/csrf', {credentials: 'same-origin'});
+        if (!response.ok) throw new Error('Không thể khởi tạo bảo mật. Vui lòng tải lại trang.');
+        issuedCsrfToken = (await response.json()).token || '';
+        token = csrfToken() || issuedCsrfToken;
+    }
+    return token;
+}
 async function api(url, options = {}) {
     const method = (options.method || 'GET').toUpperCase();
     const headers = {...adminHeaders(), ...(options.headers || {})};
-    if (!['GET', 'HEAD', 'OPTIONS'].includes(method)) headers['X-XSRF-TOKEN'] = csrfToken();
+    if (!['GET', 'HEAD', 'OPTIONS'].includes(method)) headers['X-XSRF-TOKEN'] = await ensureCsrfToken();
     const response = await fetch(url, {...options, credentials: 'same-origin', headers});
-    if (response.status === 401 || response.status === 403) { location.href = '/admin/login'; throw new Error('Phiên đăng nhập đã hết hạn.'); }
+    if (response.status === 401) { location.href = '/admin/login'; throw new Error('Phiên đăng nhập đã hết hạn.'); }
     return response;
 }
 async function responseError(response, fallback) {

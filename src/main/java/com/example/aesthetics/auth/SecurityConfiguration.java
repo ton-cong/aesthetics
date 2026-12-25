@@ -37,7 +37,7 @@ public class SecurityConfiguration {
                 else response.sendError(HttpServletResponse.SC_UNAUTHORIZED);
             }))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/", "/products", "/products/*", "/api/auth/login", "/admin/login", "/robots.txt", "/sitemap.xml", "/css/**", "/js/**", "/media/**").permitAll()
+                .requestMatchers("/", "/products", "/products/*", "/api/auth/login", "/api/auth/csrf", "/admin/login", "/robots.txt", "/sitemap.xml", "/css/**", "/js/**", "/media/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/products", "/api/products/*").permitAll()
                 .requestMatchers("/error", "/actuator/health", "/actuator/health/**").permitAll()
                 .anyRequest().hasRole("ADMIN"))
