@@ -43,7 +43,7 @@ public class SecurityConfiguration {
                 else response.sendError(HttpServletResponse.SC_UNAUTHORIZED);
             }))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/", "/products", "/products/*", "/api/auth/login", "/api/auth/csrf", "/admin/login", "/robots.txt", "/sitemap.xml", "/css/**", "/js/**", "/media/**").permitAll()
+                .requestMatchers("/", "/products", "/products/*", "/api/auth/login", "/api/auth/csrf", "/admin/login", "/robots.txt", "/sitemap.xml", "/css/**", "/js/**", "/media/**", "/google8cfd75f71043ee8e.html").permitAll()
                 // The login screen gates entry to the admin dashboard; product management
                 // requests from that dashboard are intentionally not authenticated.
                 .requestMatchers("/api/products", "/api/products/**").permitAll()
