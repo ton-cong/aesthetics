@@ -1,8 +1,6 @@
 app:
   admin:
     seed-enabled: false
-  jwt:
-    secret: test-secret-with-at-least-32-characters-long
 
 spring:
   datasource:

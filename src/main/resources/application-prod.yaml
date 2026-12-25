@@ -19,6 +19,12 @@ spring:
 server:
   shutdown: graceful
   forward-headers-strategy: framework
+  servlet:
+    session:
+      cookie:
+        secure: true
+        http-only: true
+        same-site: strict
 
 logging:
   level:

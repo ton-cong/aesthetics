@@ -1,6 +1,4 @@
-const authToken = () => localStorage.getItem('admin_token');
-const adminHeaders = () => authToken() ? {'Authorization': `Bearer ${authToken()}`} : {};
-const adminJson = () => ({...adminHeaders(), 'Content-Type': 'application/json'});
+const adminJson = () => ({'Content-Type': 'application/json'});
 const adminEsc = value => String(value ?? '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
 const csrfToken = () => { const match = document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]*)/); return match ? decodeURIComponent(match[1]) : ''; };
 let issuedCsrfToken = '';
@@ -16,7 +14,7 @@ async function ensureCsrfToken() {
 }
 async function api(url, options = {}) {
     const method = (options.method || 'GET').toUpperCase();
-    const headers = {...adminHeaders(), ...(options.headers || {})};
+    const headers = {...(options.headers || {})};
     if (!['GET', 'HEAD', 'OPTIONS'].includes(method)) headers['X-XSRF-TOKEN'] = await ensureCsrfToken();
     const response = await fetch(url, {...options, credentials: 'same-origin', headers});
     if (response.status === 401) { location.href = '/admin/login'; throw new Error('Phiên đăng nhập đã hết hạn.'); }
@@ -34,8 +32,7 @@ if (loginForm) loginForm.addEventListener('submit', async event => {
     try {
         const response = await fetch('/api/auth/login', {method: 'POST', headers: {'Content-Type': 'application/json'}, credentials: 'same-origin', body: JSON.stringify(Object.fromEntries(new FormData(loginForm)))});
         if (!response.ok) throw new Error('Username hoặc password không đúng.');
-        const result = await response.json();
-        localStorage.setItem('admin_token', result.token);
+        await response.json();
         location.href = '/admin/dashboard';
     } catch (exception) { error.textContent = exception.message; }
 });
@@ -112,7 +109,7 @@ if (adminList) {
         if (edit) { const response = await api(`/api/products/${edit}`); if (response.ok) openProduct(await response.json()); }
         if (del && confirm('Xóa sản phẩm này?')) { const response = await api(`/api/products/${del}`, {method: 'DELETE'}); if (!response.ok) document.querySelector('#admin-error').textContent = await responseError(response, 'Không thể xóa sản phẩm.'); else refreshAdmin(); }
     });
-    document.querySelector('#logout').addEventListener('click', async () => { await api('/api/auth/logout', {method: 'POST'}); localStorage.removeItem('admin_token'); location.href = '/admin/login'; });
+    document.querySelector('#logout').addEventListener('click', async () => { await api('/api/auth/logout', {method: 'POST'}); location.href = '/admin/login'; });
     document.querySelector('#current-images').addEventListener('click', async event => {
         const image = event.target.dataset.image;
         if (!image) return;

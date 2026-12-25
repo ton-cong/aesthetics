@@ -1,7 +1,6 @@
 const passwordDialog = document.querySelector('#password-dialog');
 const passwordForm = document.querySelector('#password-form');
 const passwordError = document.querySelector('#password-error');
-const passwordToken = () => localStorage.getItem('admin_token');
 const csrfToken = () => {
     const match = document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]*)/);
     return match ? decodeURIComponent(match[1]) : '';
@@ -43,7 +42,6 @@ if (passwordDialog && passwordForm) {
                 method: 'POST',
                 credentials: 'same-origin',
                 headers: {
-                    'Authorization': `Bearer ${passwordToken()}`,
                     'Content-Type': 'application/json',
                     'X-XSRF-TOKEN': csrf
                 },
@@ -54,8 +52,7 @@ if (passwordDialog && passwordForm) {
                 try { message = (await response.json()).error || message; } catch { }
                 throw new Error(message);
             }
-            const result = await response.json();
-            if (result.token) localStorage.setItem('admin_token', result.token);
+            await response.json();
             passwordDialog.close();
             alert('Đổi mật khẩu thành công.');
         } catch (error) {
