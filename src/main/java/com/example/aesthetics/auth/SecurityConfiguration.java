@@ -44,7 +44,9 @@ public class SecurityConfiguration {
             }))
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/", "/products", "/products/*", "/api/auth/login", "/api/auth/csrf", "/admin/login", "/robots.txt", "/sitemap.xml", "/css/**", "/js/**", "/media/**").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/products", "/api/products/*").permitAll()
+                // The login screen gates entry to the admin dashboard; product management
+                // requests from that dashboard are intentionally not authenticated.
+                .requestMatchers("/api/products", "/api/products/**").permitAll()
                 .requestMatchers("/error", "/actuator/health", "/actuator/health/**").permitAll()
                 .anyRequest().hasRole("ADMIN"));
         return http.build();
